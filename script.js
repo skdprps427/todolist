@@ -205,3 +205,21 @@ addButton.addEventListener("click", function() {
 
 // 5. 페이지를 처음 열었을 때 저장된 할 일 표시
 renderTasks();
+
+taskInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" && !event.isComposing) {
+        event.preventDefault();
+        addButton.click();
+    }
+});
+
+dateInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" && !event.isComposing) {
+        event.preventDefault();
+        addButton.click();
+    }
+});
+
+taskInput.value = "";
+dateInput.value = "";
+taskInput.focus();

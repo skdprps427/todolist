@@ -417,3 +417,13 @@ setInterval(function() {
 // 11. 첫 화면 표시
 drenderTasks();
 renderHistory();
+
+dtaskInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" && !event.isComposing) {
+        event.preventDefault();
+        daddButton.click();
+    }
+});
+
+dtaskInput.value = "";
+dtaskInput.focus();
