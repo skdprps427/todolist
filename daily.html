@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Daily To-Do</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <h1>Daily To-Do</h1>
+
+    <nav>
+        <a href="index.html">마감일 관리</a>
+        <a href="daily.html">Daily To-Do</a>
+    </nav>
+
+    <h2>오늘의 할 일</h2>
+
+    <input
+        type="text"
+        id="daily-task-input"
+        placeholder="할 일을 입력하세요"
+    >
+    <button id="daily-add-button">추가</button>
+
+    <ul id="daily-task-list"></ul>
+
+    <h2>오늘의 보관함</h2>
+    <ul id="daily-archive-list"></ul>
+
+    <hr>
+
+    <h2>지난 7일간의 기록</h2>
+    <div id="history-list"></div>
+
+    <!-- 수정 팝업 -->
+    <dialog id="daily-edit-modal">
+        <h2>할 일 수정</h2>
+
+        <label for="daily-edit-title">할 일</label>
+        <input type="text" id="daily-edit-title">
+
+        <div class="modal-buttons">
+            <button id="daily-cancel-edit" type="button">취소</button>
+            <button id="daily-save-edit" type="button">저장</button>
+        </div>
+    </dialog>
+
+    <dialog id="delete-modal">
+    <h2>할 일 삭제</h2>
+
+    <p>정말 삭제하시겠습니까?</p>
+    <p class="delete-warning">삭제한 할 일은 복구할 수 없습니다.</p>
+
+    <div class="modal-buttons">
+        <button id="cancel-delete" type="button">취소</button>
+        <button id="confirm-delete" type="button">삭제</button>
+    </div>
+</dialog>
+
+    <script src="daily.js"></script>
+</body>
+</html>

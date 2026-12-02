@@ -1,0 +1,377 @@
+body {
+    background-color: #f4f7fc;
+    font-family: Arial, sans-serif;
+    color: #17253f;
+
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-top: 30px;
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #4778d7;
+    background-color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background-color: #e1eaff;
+}
+
+input[type="text"],
+input[type="date"] {
+    padding: 12px;
+    border: 1px solid #dce3ef;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: white;
+}
+
+button {
+    background-color: #4778d7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #315db2;
+}
+
+.edit-button,
+.delete-button {
+    background-color: transparent;
+    color: #000000;
+    border: none;
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.edit-button:hover,
+.delete-button:hover {
+    background-color: #f0f0f0;
+}
+
+.edit-button svg,
+.delete-button svg {
+    width: 15px;
+    height: 15px;
+    stroke: #000000;
+}
+#task-list li,
+#archive-list li,
+#daily-task-list li,
+#daily-archive-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 15px;
+    margin-right: 100px;
+    margin-bottom: 12px;
+}
+
+.edit-button {
+    margin-left: auto;
+}
+
+.task-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.task-title {
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.task-date {
+    font-size: 12px;
+    color: #8895a7;
+}
+
+#task-list,
+#archive-list,
+#daily-task-list,
+#daily-archive-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+#task-list li:hover,
+#archive-list li:hover,
+#daily-task-list li:hover,
+#daily-archive-list li:hover {
+    border-color: #a8c3f0;
+    box-shadow: 0 2px 8px rgba(71, 120, 215, 0.08);
+}
+
+#edit-modal {
+    border: none;
+    border-radius: 14px;
+    padding: 25px 30px;
+    width: 450px;
+    max-width: calc(100% - 40px);
+    box-sizing: border-box;
+
+    background-color: white;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+#edit-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+#edit-modal h2 {
+    margin: 0 0 25px 0;
+    font-size: 22px;
+}
+
+#edit-modal label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#edit-modal input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 24px;
+    padding: 12px;
+    border: 1px solid #dce3ef;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+#cancel-edit {
+    background-color: #e8efff;
+    color: #4778d7;
+}
+
+#daily-edit-modal {
+    border: none;
+    border-radius: 14px;
+    padding: 25px 30px;
+    width: 450px;
+    max-width: calc(100% - 40px);
+    box-sizing: border-box;
+
+    background-color: white;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+#daily-edit-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+#daily-edit-modal h2 {
+    margin: 0 0 25px 0;
+    font-size: 22px;
+}
+
+#daily-edit-modal label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#daily-edit-modal input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 24px;
+    padding: 12px;
+    border: 1px solid #dce3ef;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#daily-cancel-edit {
+    background-color: #e8efff;
+    color: #4778d7;
+}
+
+#delete-modal {
+    border: none;
+    border-radius: 14px;
+    padding: 25px 30px;
+    width: 400px;
+    max-width: calc(100% - 40px);
+    box-sizing: border-box;
+
+    background-color: white;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+#delete-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+#delete-modal h2 {
+    margin: 0 0 20px 0;
+    font-size: 22px;
+}
+
+.delete-warning {
+    font-size: 13px;
+    color: #8895a7;
+}
+
+#cancel-delete {
+    background-color: #e8efff;
+    color: #4778d7;
+}
+
+#confirm-delete {
+    background-color: #e05a5a;
+    color: white;
+}
+
+#confirm-delete:hover {
+    background-color: #c74444;
+}
+
+
+/* 지난 7일간의 기록 */
+
+#history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 날짜별 카드 */
+.history-section {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* 날짜와 완료 개수 */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.history-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #17253f;
+}
+
+.history-count {
+    color: #4778d7;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* 완료율 바 */
+.history-progress {
+    height: 6px;
+    background-color: #e8efff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.history-progress-fill {
+    height: 100%;
+    background-color: #4778d7;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* 기록 목록 */
+.history-tasks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.history-task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+}
+
+/* 완료 여부 아이콘 */
+.history-status-icon {
+    font-size: 17px;
+    color: #4778d7;
+    width: 20px;
+    flex-shrink: 0;
+}
+
+/* 할 일 제목 */
+.history-task-title {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    color: #17253f;
+}
+
+.history-task-title.completed {
+    text-decoration: line-through;
+    color: #8895a7;
+}
+
+/* 완료 / 미완료 표시 */
+.history-status {
+    font-size: 12px;
+    color: #8895a7;
+}
+
+/* 기록이 없는 날짜 */
+.history-empty {
+    color: #a0aec0;
+    font-size: 13px;
+    margin: 0;
+}
